@@ -4,39 +4,108 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Super Mario Game</title>
+    <title>Pixel Quest - Mario Adventure</title>
 
     <link rel="stylesheet" href="style.css">
 
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </head>
+
 <body>
 
-    <h1>🍄 SUPER MARIO ADVENTURE 🍄</h1>
+<main class="app">
 
-    <div class="game-container">
+    <header class="topbar">
 
-        <div class="score-board">
-            <span>Score: <span id="score">0</span></span>
-            <span>Coins: <span id="coins">0</span></span>
-            <span>Lives: <span id="lives">3</span></span>
-            <span>Level: <span id="level">1</span></span>
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <div>
+                <strong>PIXEL QUEST</strong>
+                <small>THE PLATFORM ADVENTURE</small>
+            </div>
         </div>
 
-        <canvas id="gameCanvas" width="900" height="450">
+        <div class="hud">
+            <span>WORLD <b id="levelName">1 · FOREST</b></span>
+            <span>SCORE <b id="score">000000</b></span>
+            <span>COINS <b id="coins">0</b></span>
+            <span>LIVES <b id="lives">♥ ♥ ♥</b></span>
+            <span>POWER <b id="power">NORMAL</b></span>
+        </div>
+
+        <div class="top-actions">
+            <button id="soundBtn" class="small-btn">♫ ON</button>
+            <button id="pauseBtn" class="small-btn">Ⅱ PAUSE</button>
+        </div>
+
+    </header>
+
+    <section class="game-shell">
+
+        <canvas id="game" width="960" height="540">
         </canvas>
 
-        <div class="buttons">
-            <button id="startBtn">Start Game</button>
-            <button id="pauseBtn">Pause</button>
-            <button id="restartBtn">Restart</button>
-            <button id="soundBtn">Sound On</button>
+        <div id="screen" class="screen">
+
+            <div class="screen-card">
+
+                <div class="eyebrow">
+                    A THREE-WORLD ADVENTURE
+                </div>
+
+                <h1 id="screenTitle">PIXEL QUEST</h1>
+
+                <p id="screenText">
+                    Run, jump, collect treasures,
+                    and make it to the portal!
+                </p>
+
+                <button id="mainBtn" class="primary-btn">
+                    ▶ START ADVENTURE
+                </button>
+
+                <div class="instructions">
+                    MOVE ← → / A D
+                    JUMP SPACE / ↑
+                    FIRE F
+                </div>
+
+            </div>
+
         </div>
 
-    </div>
+        <div id="toast" class="toast"></div>
 
-    <script src="script.js"></script>
+    </section>
+
+    <nav class="mobile-controls">
+
+        <div>
+            <button data-key="ArrowLeft">◀</button>
+            <button data-key="ArrowRight">▶</button>
+        </div>
+
+        <button data-key="Space" class="jump-btn">
+            JUMP ⤒
+        </button>
+
+        <button data-key="KeyF" class="fire-btn">
+            FIRE ✦
+        </button>
+
+    </nav>
+
+    <footer>
+        <span>✨ Explore. Collect. Conquer.</span>
+        <span>
+            Jump on enemies and find the glowing portal!
+        </span>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
 
 </body>
 </html>
